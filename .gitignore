@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Pytest
+.pytest_cache/
+
+# Artefactos generados en cada ejecución
+reports/reporte.html
+reports/screenshots/*.png
+reports/logs/*.log
+
+# Sistema / IDE
+.DS_Store
+.vscode/
+.idea/

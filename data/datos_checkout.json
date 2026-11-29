@@ -1,0 +1,12 @@
+{
+  "validos": [
+    { "nombre": "Lucas", "apellido": "Ramirez", "codigo_postal": "2345" },
+    { "nombre": "Laura", "apellido": "Fernandez", "codigo_postal": "1425" },
+    { "nombre": "Sofia", "apellido": "Gomez", "codigo_postal": "1900" }
+  ],
+  "invalidos": [
+    { "nombre": "", "apellido": "Ramirez", "codigo_postal": "2345", "mensaje_esperado": "Error: First Name is required" },
+    { "nombre": "Lucas", "apellido": "", "codigo_postal": "2345", "mensaje_esperado": "Error: Last Name is required" },
+    { "nombre": "Lucas", "apellido": "Ramirez", "codigo_postal": "", "mensaje_esperado": "Error: Postal Code is required" }
+  ]
+}

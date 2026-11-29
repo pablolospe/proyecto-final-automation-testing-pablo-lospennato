@@ -1,0 +1,7 @@
+usuario,password,resultado,mensaje_esperado
+standard_user,secret_sauce,exitoso,Products
+performance_glitch_user,secret_sauce,exitoso,Products
+usuario_invalido,clave_invalida,error,Epic sadface: Username and password do not match any user in this service
+locked_out_user,secret_sauce,error,"Epic sadface: Sorry, this user has been locked out."
+,secret_sauce,error,Epic sadface: Username is required
+standard_user,,error,Epic sadface: Password is required

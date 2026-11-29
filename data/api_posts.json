@@ -1,0 +1,7 @@
+{
+  "crear": [
+    { "title": "Publicacion de prueba", "body": "Contenido de la publicacion", "userId": 1 },
+    { "title": "Segunda publicacion", "body": "Otro contenido de prueba", "userId": 5 }
+  ],
+  "actualizar": { "id": 1, "title": "Publicacion modificada", "body": "Contenido modificado", "userId": 1 }
+}

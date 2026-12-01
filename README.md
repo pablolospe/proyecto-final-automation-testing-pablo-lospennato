@@ -1,6 +1,6 @@
 # Proyecto Final - Automation Testing
 
-**Alumno:** Pablo Xavier Lospennato  
+**Alumno:** Pablo Xavier Lospennato
 **Curso:** Testing QA Automation - Talento Tech 2026
 
 Framework de automatización de pruebas en Python con Pytest, Selenium WebDriver (Page Object Model) y Requests.
@@ -88,6 +88,7 @@ HEADLESS=true pytest          # Chrome sin ventana
 ## Casos de prueba cubiertos
 
 **UI (SauceDemo)**
+
 - `test_login_exitoso` / `test_login_fallido`: login válido, credenciales inválidas, usuario bloqueado y campos vacíos (CSV).
 - `test_catalogo_elementos_principales`: título, productos, menú, filtro y primer producto.
 - `test_ordenar_por_precio` / `test_ordenar_por_nombre`: ordenamiento del catálogo.
@@ -95,6 +96,7 @@ HEADLESS=true pytest          # Chrome sin ventana
 - `test_compra_completa` / `test_checkout_datos_incompletos`: flujo completo de compra y validaciones del formulario (JSON).
 
 **API (JSONPlaceholder)**
+
 - `test_listar_posts`, `test_obtener_post_por_id`, `test_filtrar_posts_por_usuario` (GET).
 - `test_obtener_post_inexistente` (GET 404).
 - `test_crear_post` (POST 201 con `pytest-check`).

@@ -1,11 +1,3 @@
-"""
-Cliente de API para JSONPlaceholder.
-
-Equivalente al Page Object pero para la API: encapsula las peticiones
-HTTP para que los tests solo se ocupen de las validaciones.
-Cada petición queda registrada en el log (método, URL, status, tiempo).
-"""
-
 import requests
 
 from config.settings import TIMEOUT_API, URL_API
@@ -15,63 +7,58 @@ logger = obtener_logger("PostsClient")
 
 
 class PostsClient:
+    """Cliente HTTP para los endpoints de JSONPlaceholder."""
 
-    def __init__(self, url_base: str = URL_API):
+    def __init__(self, url_base=URL_API):
         self.url_base = url_base
-        # Session reutiliza la conexión entre peticiones del mismo test
-        self.sesion = requests.Session()
-        self.sesion.headers.update({"Content-Type": "application/json; charset=UTF-8"})
+        self.headers = {"Content-Type": "application/json; charset=UTF-8"}
 
-    # -----------------------------------------------------
-    # MÉTODO GENÉRICO
-    # -----------------------------------------------------
-
-    def _request(self, metodo: str, ruta: str, **kwargs) -> requests.Response:
-        url = f"{self.url_base}{ruta}"
-        logger.info("%s %s %s", metodo, url, kwargs.get("json", kwargs.get("params", "")))
-        respuesta = self.sesion.request(metodo, url, timeout=TIMEOUT_API, **kwargs)
-        logger.info(
-            "-> %s (%.0f ms)",
-            respuesta.status_code,
-            respuesta.elapsed.total_seconds() * 1000,
-        )
+    def listar_posts(self, userId=None):
+        url = f"{self.url_base}/posts"
+        params = {"userId": userId} if userId is not None else None
+        logger.info("GET %s params=%s", url, params)
+        respuesta = requests.get(url, params=params, timeout=TIMEOUT_API)
+        logger.info("Status: %s", respuesta.status_code)
         return respuesta
 
-    # -----------------------------------------------------
-    # POSTS
-    # -----------------------------------------------------
+    def obtener_post(self, post_id):
+        url = f"{self.url_base}/posts/{post_id}"
+        logger.info("GET %s", url)
+        respuesta = requests.get(url, timeout=TIMEOUT_API)
+        logger.info("Status: %s", respuesta.status_code)
+        return respuesta
 
-    def listar_posts(self, **filtros) -> requests.Response:
-        """GET /posts (acepta filtros por query string, ej: userId=1)."""
-        return self._request("GET", "/posts", params=filtros or None)
+    def crear_post(self, datos):
+        url = f"{self.url_base}/posts"
+        logger.info("POST %s", url)
+        respuesta = requests.post(url, json=datos, headers=self.headers, timeout=TIMEOUT_API)
+        logger.info("Status: %s", respuesta.status_code)
+        return respuesta
 
-    def obtener_post(self, post_id: int) -> requests.Response:
-        """GET /posts/{id}"""
-        return self._request("GET", f"/posts/{post_id}")
+    def actualizar_post(self, post_id, datos):
+        url = f"{self.url_base}/posts/{post_id}"
+        logger.info("PUT %s", url)
+        respuesta = requests.put(url, json=datos, headers=self.headers, timeout=TIMEOUT_API)
+        logger.info("Status: %s", respuesta.status_code)
+        return respuesta
 
-    def crear_post(self, datos: dict) -> requests.Response:
-        """POST /posts"""
-        return self._request("POST", "/posts", json=datos)
+    def eliminar_post(self, post_id):
+        url = f"{self.url_base}/posts/{post_id}"
+        logger.info("DELETE %s", url)
+        respuesta = requests.delete(url, timeout=TIMEOUT_API)
+        logger.info("Status: %s", respuesta.status_code)
+        return respuesta
 
-    def actualizar_post(self, post_id: int, datos: dict) -> requests.Response:
-        """PUT /posts/{id}"""
-        return self._request("PUT", f"/posts/{post_id}", json=datos)
+    def obtener_comentarios_de_post(self, post_id):
+        url = f"{self.url_base}/posts/{post_id}/comments"
+        logger.info("GET %s", url)
+        respuesta = requests.get(url, timeout=TIMEOUT_API)
+        logger.info("Status: %s", respuesta.status_code)
+        return respuesta
 
-    def eliminar_post(self, post_id: int) -> requests.Response:
-        """DELETE /posts/{id}"""
-        return self._request("DELETE", f"/posts/{post_id}")
-
-    def obtener_comentarios_de_post(self, post_id: int) -> requests.Response:
-        """GET /posts/{id}/comments"""
-        return self._request("GET", f"/posts/{post_id}/comments")
-
-    # -----------------------------------------------------
-    # USUARIOS
-    # -----------------------------------------------------
-
-    def obtener_usuario(self, usuario_id: int) -> requests.Response:
-        """GET /users/{id}"""
-        return self._request("GET", f"/users/{usuario_id}")
-
-    def cerrar(self) -> None:
-        self.sesion.close()
+    def obtener_usuario(self, usuario_id):
+        url = f"{self.url_base}/users/{usuario_id}"
+        logger.info("GET %s", url)
+        respuesta = requests.get(url, timeout=TIMEOUT_API)
+        logger.info("Status: %s", respuesta.status_code)
+        return respuesta
